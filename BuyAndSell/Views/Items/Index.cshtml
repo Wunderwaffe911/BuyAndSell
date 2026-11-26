@@ -1,0 +1,31 @@
+﻿@model List<BuyAndSell.Models.Item>
+@{
+    ViewData["Title"] = "Каталог товаров";
+    string? currentCategory = ViewBag.CurrentCategory;
+}
+
+<h1 class="section-title">Каталог товаров</h1>
+
+<div class="filter-bar">
+    <a asp-controller="Items" asp-action="Index" class="btn @(string.IsNullOrEmpty(currentCategory) ? "btn-primary" : "btn-outline") btn-sm">Все</a>
+    <a asp-controller="Items" asp-action="Index" asp-route-category="Ключи" class="btn @(currentCategory == "Ключи" ? "btn-primary" : "btn-outline") btn-sm">Ключи</a>
+    <a asp-controller="Items" asp-action="Index" asp-route-category="Подписки" class="btn @(currentCategory == "Подписки" ? "btn-primary" : "btn-outline") btn-sm">Подписки</a>
+    <a asp-controller="Items" asp-action="Index" asp-route-category="Аккаунты" class="btn @(currentCategory == "Аккаунты" ? "btn-primary" : "btn-outline") btn-sm">Аккаунты</a>
+    <a asp-controller="Items" asp-action="Index" asp-route-category="Валюта" class="btn @(currentCategory == "Валюта" ? "btn-primary" : "btn-outline") btn-sm">Валюта</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card-box">
+        <p style="color: var(--text-muted);">В этой категории пока нет товаров.</p>
+    </div>
+}
+else
+{
+    <div class="items-grid">
+        @foreach (var item in Model)
+        {
+            <partial name="_ItemCard" model="item" />
+        }
+    </div>
+}

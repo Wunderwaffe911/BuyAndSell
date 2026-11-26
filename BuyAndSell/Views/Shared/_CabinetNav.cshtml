@@ -1,0 +1,10 @@
+﻿<div class="cabinet-nav">
+    <a asp-controller="Cabinet" asp-action="Index">Сводка</a>
+    <a asp-controller="Cabinet" asp-action="MyItems">Мои товары</a>
+    <a asp-controller="Cabinet" asp-action="Create">+ Добавить товар</a>
+    <a asp-controller="Cabinet" asp-action="Profile">Профиль</a>
+    <a asp-controller="Cabinet" asp-action="ChangePassword">Смена пароля</a>
+    <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+        <button type="submit" class="btn-link-danger">Выйти</button>
+    </form>
+</div>

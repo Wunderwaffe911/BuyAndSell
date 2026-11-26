@@ -1,0 +1,32 @@
+﻿@model BuyAndSell.Models.Item
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div style="margin-bottom: 18px;">
+    <a asp-controller="Items" asp-action="Index" class="btn btn-outline btn-sm">&larr; Назад в каталог</a>
+</div>
+
+<div class="card-box details-grid">
+    <div>
+        <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "https://placehold.co/600x400/1a1a2e/00ff88?text=Buy%26Sell" : Model.ImageUrl)" alt="@Model.Title" class="details-img" />
+    </div>
+    <div>
+        <div class="item-meta" style="margin-bottom: 10px;">
+            Категория: <strong>@Model.Category</strong> • Платформа: <strong>@Model.Platform</strong>
+        </div>
+        <h1 class="section-title" style="margin-bottom: 12px;">@Model.Title</h1>
+        <div class="item-price" style="font-size: 2rem; margin-bottom: 18px;">@Model.Price.ToString("N0") ₽</div>
+        <p style="margin-bottom: 20px; color: var(--text-muted);">@Model.Description</p>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+            Продавец: <strong>@Model.SellerName</strong> • Опубликовано: @Model.CreatedAt.ToString("dd.MM.yyyy")
+        </p>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <form asp-controller="Items" asp-action="DeleteByAdmin" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Удалить этот товар как администратор?');">
+                <button type="submit" class="btn btn-danger">Удалить товар (Admin)</button>
+            </form>
+        }
+    </div>
+</div>

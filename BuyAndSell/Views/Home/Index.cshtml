@@ -1,0 +1,19 @@
+﻿@model List<BuyAndSell.Models.Item>
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<section class="hero">
+    <h1>Buy&amp;Sell — Маркетплейс цифровых товаров</h1>
+    <p>Ключи активации игр, подписки и внутриигровые товары с моментальной доставкой. Покупайте выгодно или продавайте свои товары в личном кабинете.</p>
+    <a asp-controller="Items" asp-action="Index" class="btn btn-primary">Перейти в каталог</a>
+</section>
+
+<h2 class="section-title">Популярные предложения</h2>
+
+<div class="items-grid">
+    @foreach (var item in Model)
+    {
+        <partial name="_ItemCard" model="item" />
+    }
+</div>

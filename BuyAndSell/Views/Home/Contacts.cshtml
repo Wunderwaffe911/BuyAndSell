@@ -1,0 +1,31 @@
+﻿@model BuyAndSell.Models.ContactMessage
+@{
+    ViewData["Title"] = "Контакты";
+}
+
+<div class="card-box form-box">
+    <h1 class="section-title">Связаться с нами</h1>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">Есть вопрос или предложение? Заполните форму ниже.</p>
+
+    <form asp-controller="Home" asp-action="Contacts" method="post">
+        <div class="form-group">
+            <label asp-for="Name">Ваше имя</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Message">Сообщение</label>
+            <textarea asp-for="Message" rows="5" class="form-control"></textarea>
+            <span asp-validation-for="Message" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+    </form>
+</div>

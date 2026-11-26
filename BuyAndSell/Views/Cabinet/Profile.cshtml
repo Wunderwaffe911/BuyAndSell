@@ -1,0 +1,29 @@
+﻿@model BuyAndSell.ViewModels.ProfileViewModel
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<partial name="_CabinetNav" />
+
+<div class="card-box form-box">
+    <h1 class="section-title">Мой профиль</h1>
+    <p style="color: var(--text-muted); margin-bottom: 18px;">
+        Роль: <strong>@Model.Role</strong> • Дата регистрации: <strong>@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</strong>
+    </p>
+
+    <form asp-controller="Cabinet" asp-action="Profile" method="post">
+        <div class="form-group">
+            <label asp-for="Name">Имя</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+    </form>
+</div>

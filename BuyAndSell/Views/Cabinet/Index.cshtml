@@ -1,0 +1,16 @@
+﻿@model BuyAndSell.ViewModels.CabinetIndexViewModel
+@{
+    ViewData["Title"] = "Личный кабинет";
+}
+
+<partial name="_CabinetNav" />
+
+<div class="card-box">
+    <h1 class="section-title">Добро пожаловать, @Model.UserName!</h1>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">Ваша роль: <strong>@Model.Role</strong></p>
+    <p style="font-size: 1.25rem; margin-bottom: 24px;">
+        У вас <strong style="color: var(--accent);">@Model.ItemsCount</strong> записей в каталоге.
+    </p>
+    <a asp-controller="Cabinet" asp-action="Create" class="btn btn-primary">Добавить новый товар</a>
+    <a asp-controller="Cabinet" asp-action="MyItems" class="btn btn-outline">Перейти к моим товарам</a>
+</div>

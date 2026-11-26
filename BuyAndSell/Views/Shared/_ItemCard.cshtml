@@ -1,0 +1,16 @@
+﻿@model BuyAndSell.Models.Item
+
+<div class="item-card">
+    <div class="item-card-img">
+        <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "https://placehold.co/600x400/1a1a2e/00ff88?text=Buy%26Sell" : Model.ImageUrl)" alt="@Model.Title" />
+        <span class="badge">@Model.Category</span>
+    </div>
+    <div class="item-card-body">
+        <div class="item-meta">@Model.Platform • @Model.SellerName</div>
+        <h3 class="item-title">@Model.Title</h3>
+        <div class="item-footer">
+            <span class="item-price">@Model.Price.ToString("N0") ₽</span>
+            <a asp-controller="Items" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-primary btn-sm">Подробнее</a>
+        </div>
+    </div>
+</div>

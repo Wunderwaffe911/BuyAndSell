@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Buy&Sell</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a asp-controller="Home" asp-action="Index" class="logo">Buy<span>&amp;</span>Sell</a>
+
+            <nav class="main-nav">
+                <a asp-controller="Home" asp-action="Index">Главная</a>
+                <a asp-controller="Items" asp-action="Index">Каталог</a>
+                <a asp-controller="Home" asp-action="Guarantees">Гарантии</a>
+                <a asp-controller="Home" asp-action="About">О проекте</a>
+                <a asp-controller="Home" asp-action="Contacts">Контакты</a>
+            </nav>
+
+            <div class="auth-nav">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Cabinet" asp-action="Index" class="btn btn-primary">Личный кабинет</a>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+                        <button type="submit" class="btn btn-outline">Выйти</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline">Войти</a>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Регистрация</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; @DateTime.Now.Year Buy&amp;Sell — Маркетплейс цифровых товаров</p>
+            <div class="footer-links">
+                <a asp-controller="Home" asp-action="About">О проекте</a>
+                <a asp-controller="Home" asp-action="Guarantees">Гарантии</a>
+                <a asp-controller="Home" asp-action="Contacts">Контакты</a>
+            </div>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+<div class="xbox-bg">
+    <div class="xbox-bg">
+        <div class="xbox-ambient glow-left"></div>
+        <div class="xbox-ambient glow-right"></div>
+
+        <svg class="xbox-lines-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <linearGradient id="xboxStripeMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00e676" stop-opacity="0.18" />
+                    <stop offset="45%" stop-color="#00ff88" stop-opacity="0.42" />
+                    <stop offset="85%" stop-color="#107c10" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#00e676" stop-opacity="0.05" />
+                </linearGradient>
+
+                <linearGradient id="xboxStripeThin" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00ff88" stop-opacity="0.12" />
+                    <stop offset="48%" stop-color="#69f0ae" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#00c853" stop-opacity="0.08" />
+                </linearGradient>
+
+                <linearGradient id="xboxLightPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                    <stop offset="50%" stop-color="#a7ffeb" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+
+                <filter id="xboxNeonBlur" x="-10%" y="-10%" width="120%" height="120%">
+                    <feGaussianBlur stdDeviation="12" result="blur" />
+                    <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+            </defs>
+
+            <polyline points="-100,295 880,295 1480,1150"
+                      fill="none"
+                      stroke="#00e676"
+                      stroke-width="95"
+                      stroke-linejoin="miter"
+                      opacity="0.08"
+                      filter="url(#xboxNeonBlur)" />
+
+            <polyline class="stripe-thick"
+                      points="-100,295 880,295 1480,1150"
+                      fill="none"
+                      stroke="url(#xboxStripeMain)"
+                      stroke-width="76"
+                      stroke-linejoin="miter"
+                      stroke-miterlimit="10" />
+
+            <polyline class="stripe-pulse"
+                      points="-100,295 880,295 1480,1150"
+                      fill="none"
+                      stroke="url(#xboxLightPulse)"
+                      stroke-width="76"
+                      stroke-linejoin="miter" />
+
+            <polyline class="stripe-thin"
+                      points="-100,395 825,395 1370,1150"
+                      fill="none"
+                      stroke="url(#xboxStripeThin)"
+                      stroke-width="10"
+                      stroke-linejoin="miter"
+                      filter="url(#xboxNeonBlur)" />
+        </svg>
+    </div>
+</div>
+</html>
